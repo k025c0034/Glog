@@ -1,5 +1,149 @@
-.yuji-boku-regular {
-  font-family: "Yuji Boku", serif;
-  font-weight: 400;
-  font-style: normal;
+
+@charset "utf-8";
+body {
+    background-color: #fcfcfc;
+    color: #333;
+    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    line-height: 1.6;
+}
+
+
+.page-title, .logo, .main-nav {
+    font-family: "Yuji Boku", serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: opacity 0.3s;
+}
+
+a:hover {
+    opacity: 0.8;
+}
+
+img {
+    max-width: 100%;
+    vertical-align: bottom;
+}
+
+.wrapper {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 4%;
+}
+
+.align-center {
+    text-align: center;
+}
+
+.page-header {
+    padding: 20px 0;
+    border-bottom: 5px solid #ff0;
+    background-color: #fff;
+}
+
+.logo {
+    width: 200px;
+    height: auto;
+    margin-bottom: 15px;
+}
+
+.main-nav {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    padding: 0;
+}
+
+.main-nav li {
+    margin: 0 20px;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.main-nav a {
+    position: relative;
+    padding-bottom: 5px;
+}
+
+.main-nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #e60012;
+    transform: scaleX(0);
+    transition: transform 0.3s;
+}
+
+.main-nav a:hover::after {
+    transform: scaleX(1);
+}
+
+.page-title {
+    text-align: center;
+    font-size: 2rem;
+    margin: 40px 0;
+    padding: 10px;
+    background: linear-gradient(transparent 70%, #fff100 70%); /* タイトルにマーカー風の線 */
+    display: table;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+.grid {
+    display: grid;
+    gap: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    margin-bottom: 60px;
+}
+
+.item {
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.item p {
+    padding: 15px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.1rem;
+    background-color: #fff;
+}
+
+@media (max-width: 600px) {
+    .main-nav {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .main-nav li {
+        margin: 5px 0;
+    }
+
+    .page-title {
+        font-size: 1.5rem;
+    }
+
+    .grid {
+        grid-template-columns: 1fr; 
+    }
 }
