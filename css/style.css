@@ -1,5 +1,6 @@
-
 @charset "utf-8";
+
+/* --- 共通設定 --- */
 body {
     background-color: #fcfcfc;
     color: #333;
@@ -7,8 +8,7 @@ body {
     line-height: 1.6;
 }
 
-
-.page-title, .logo, .main-nav {
+.page-title, .logo, .main-nav, .post-title {
     font-family: "Yuji Boku", serif;
 }
 
@@ -37,6 +37,7 @@ img {
     text-align: center;
 }
 
+/* --- ヘッダー --- */
 .page-header {
     padding: 20px 0;
     border-bottom: 5px solid #ff0;
@@ -83,18 +84,19 @@ img {
     transform: scaleX(1);
 }
 
+/* --- ページタイトル --- */
 .page-title {
     text-align: center;
     font-size: 2rem;
     margin: 40px 0;
     padding: 10px;
-    background: linear-gradient(transparent 70%, #fff100 70%); /* タイトルにマーカー風の線 */
+    background: linear-gradient(transparent 70%, #fff100 70%);
     display: table;
     margin-left: auto;
     margin-right: auto;
 }
 
-
+/* --- 店舗一覧グリッド（別ページ用） --- */
 .grid {
     display: grid;
     gap: 30px;
@@ -122,13 +124,49 @@ img {
 }
 
 .item p {
-    padding: 15px;
+    padding: 15px 15px 5px;
     text-align: center;
     font-weight: bold;
     font-size: 1.1rem;
     background-color: #fff;
 }
 
+.item h1 {
+    text-align: center;
+    padding: 0 15px 20px;
+    background-color: #fff;
+}
+
+/* --- 「選びかたのすゝめ」記事部分のスタイル --- */
+.news-contents {
+    background-color: #fff;
+    padding: 40px;
+    margin-bottom: 60px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.post-title {
+    font-size: 1.8rem;
+    border-left: 8px solid #ff0; /* 二郎イエローのアクセント */
+    padding-left: 15px;
+    margin-bottom: 30px;
+}
+
+.post-thumbnail {
+    margin-bottom: 30px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.post p {
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    text-align: justify; /* 両端を揃えて読みやすく */
+}
+
+/* --- レスポンシブ --- */
 @media (max-width: 600px) {
     .main-nav {
         flex-direction: column;
@@ -145,5 +183,13 @@ img {
 
     .grid {
         grid-template-columns: 1fr; 
+    }
+
+    .news-contents {
+        padding: 20px;
+    }
+
+    .post-title {
+        font-size: 1.4rem;
     }
 }
